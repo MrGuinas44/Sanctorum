@@ -1,0 +1,189 @@
+using System;
+using System.Collections.Generic;
+
+namespace RevisaoCSharp
+{
+    public class Santo
+    {
+        public string? Nome { get; set; }
+        public string? Descricao { get; set; }
+        public string? DataLiturgica { get; set; }
+
+        public Santo(string Nome, string Descricao, string DataLiturgica)
+        {
+            this.Nome = Nome;
+            this.Descricao = Descricao;
+            this.DataLiturgica = DataLiturgica;
+        }
+
+        public void Mostrar()
+        {
+            Console.WriteLine($"Santo: {Nome} - Descrção: {Descricao} - Data: {DataLiturgica}");//?.ToShortDateString()}"
+        }
+    }
+
+    public class Oracao
+    {
+        private string? titulo { get; set; }
+        private string? texto { get; set; }
+
+        public Oracao(string titulo, string texto)
+        {
+            this.titulo = titulo;
+            this.texto = texto;
+        }
+
+        public string? Titulo
+        {
+            get { return titulo; }
+            set { titulo = value; }
+        }
+
+        public string? Texto
+        {
+            get { return texto; }
+            set { texto = value; }
+        }
+
+        public void Exibir()
+        {
+            Console.WriteLine($"Título: {titulo}");
+            Console.WriteLine($"Texto: {texto}");
+        }
+    }
+
+    public class Evangelho
+    {
+        public string? Texto { get; set; }
+
+        public void Exibir()
+        {
+            Console.WriteLine("Evangelho do Dia:");
+            Console.WriteLine(Texto);
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            var evangelho = new Evangelho
+            {
+                Texto = "Naquele tempo, disse Jesus: 'Vinde a mim todos vós que estais cansados...'"
+            };
+
+            evangelho.Exibir();
+
+            // var santo1 = new Santo
+            // {
+            //     Nome = "Santo Antão",
+            //     DataLiturgica = new DateTime(2025, 1, 17)
+            // };
+
+            // santo1.Mostrar();
+            // var santos = new List<Santo>
+            // {
+            //     new Santo { Nome = "São Francisco" },
+            //     new Santo { Nome = "Santa Teresinha" },
+            //     new Santo { Nome = "São Bento", DataLiturgica = new DateTime(2025, 7, 11) }
+            // };
+
+            // Console.WriteLine("\nLista de santos:");
+            // foreach (var s in santos)
+            // {
+            //     s.Mostrar();
+            // }
+            // Console.WriteLine("\nVerificando se algum santo é comemorado este mês:");
+            // foreach (var s in santos)
+            // {
+            //     if (s.DataLiturgica?.Month == DateTime.Now.Month)
+            //     {
+            //         Console.WriteLine($"Este mês comemoramos {s.Nome}!");
+            //         Console.WriteLine();
+            //     }
+            // }
+
+            // Console.Write("Digite o nome do Santo: ");
+            // string? nome = Console.ReadLine();
+
+            // Console.Write("Digite uma descrição do Santo: ");
+            // string? descricao = Console.ReadLine();
+
+            // Console.Write("Digite a data litúrgica do Santo: ");
+            // string? dataLiturgica = Console.ReadLine();
+
+            var santos = new List<Santo>
+            {
+                new Santo("Santo Antão", "Grande Eremita", "17 de janeiro"),
+                new Santo("Santa Teresinha", "Pequena flor", "1 de outubro"),
+                new Santo("São Francisco", "Amigo dos pobres e dos animais", "4 de outubro"),
+                new Santo("Santa Gemma Galgani", "Flor da Paixão", "11 de abril"),
+                new Santo("São João", "Apóstolo amado", "27 de dezembro")
+            };
+
+            var SantosS = santos.Where(s => s.Descricao.Contains("Eremita"));
+
+            //santos.RemoveAll(s => s.Nome.Equals(nome, StringComparison.OrdinalIgnoreCase));
+            //santos.Add(new Santo(nome, descricao, dataLiturgica));
+
+            foreach (var santo in SantosS)
+            {
+                santo.Mostrar();
+                Console.WriteLine();
+            }
+
+
+            var oracoes = new List<Oracao>
+            {
+                new Oracao("Credo", "Creio em Deus Pai Todo-Poderoso..."),
+                new Oracao("Ave-Maria", "Ave-Maria, cheia de graça..."),
+                new Oracao("Glória", "Gloria ao Pai..."),
+                new Oracao("Pai Nosso", "Pai nosso que estais no céu...")
+            };
+
+            oracoes[3].Titulo = "Pater Noster";
+
+            foreach (var oracao in oracoes)
+            {
+                oracao.Exibir();
+                Console.WriteLine();
+            }
+
+
+            // foreach (var oracao in oracoes)
+            // {
+            //     if (oracao.texto.Contains("Pai"))
+            //     {
+            //         oracao.Exibir();
+            //         Console.WriteLine();
+            //     }
+            // }
+
+            // var oracao1 = new Oracao
+            // {
+            //     titulo = "Ave-Maria",
+            //     texto = "Ave Maria, cheia de graça..."
+            // };
+            // oracao1.Exibir();
+
+            // var oracoes = new List<Oracao>
+            // {
+            //     new Oracao { titulo = "Ave Maria", texto = "Ave Maria, cheia de graça..." },
+            //     new Oracao { titulo = "Pai Nosso", texto = "Pai nosso que estais no céu..." },
+            //     new Oracao { titulo = "Glória", texto = "Glória ao Pai, e ao Filho, e ao Espírito Santo..." },
+            //     new Oracao { titulo = "Credo", texto = "Creio em Deus Pai..." },
+            //     new Oracao { titulo = "Salve Rainha", texto = "Salve, Rainha, Mãe de misericórdia..." }
+            // };
+
+            // foreach (var oracao in oracoes)
+            // {
+            //     if (oracao.titulo.Length > 8)
+            //     {
+            //         oracao.Exibir();
+            //         Console.WriteLine();            
+            //     }
+            // }
+        }
+    }
+}

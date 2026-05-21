@@ -1,0 +1,27 @@
+@model List<Sanctorum.Models.Santo>
+
+@{
+    ViewData["Title"] = "Santos";
+}
+
+<h1>Santos de Deus:</h1>
+<br>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @foreach (var santo in Model)
+    {
+        <div class="rounded-xl shadow-md p-4 border bg-white">
+            <h2 class="text-xl font-semibold"><a class="nav-link text-dark" asp-area="", asp-controller="Santos", asp-action="Santo">@santo.Nome</a></h2>
+        </div>
+    }
+</div>
+@* <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+@foreach (var santo in Model)
+{
+    <div style="width: 250px; border: 1px solid #ccc; border-radius: 8px; padding: 15px; box-shadow: 2px 2px 10px #eee;">
+        <img src="@santo.ImagemUrl" alt="@santo.Nome" style="width: 100%; border-radius: 6px;" />
+        <h3 style="margin-top: 10px;">@santo.Nome</h3>
+        <p>@santo.Descricao</p>
+        <p><strong>Data Litúrgica:</strong> @santo.DataLiturgica</p>
+    </div>
+}
+</div> *@

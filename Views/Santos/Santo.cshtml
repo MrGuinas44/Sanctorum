@@ -1,0 +1,29 @@
+@using System.Diagnostics.Eventing.Reader
+@model List<Sanctorum.Models.Santo>
+
+@foreach(Santo santo in Model){
+    ViewData[index: "Title"] = @santo.Nome;
+}
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @foreach (Santo santo in Model)
+    {
+        @if(@santo.Nome == @santo.Nome)
+        {
+            <div class="rounded-xl shadow-md p-4 border bg-white">
+                @if (!string.IsNullOrEmpty(santo.ImagemUrl))
+                {
+                    <img src="@santo.ImagemUrl" alt="Imagem de @santo.Nome" class="w-full h-48 object-cover rounded-lg mb-2" />
+                }
+
+                <h2 class="text-xl font-semibold">@santo.Nome</h2>
+
+                <p class="text-sm text-gray-700 mt-1">
+                    @(santo.Descricao)
+                </p>
+            </div>
+        }else{
+            return;
+        }
+    }
+</div>

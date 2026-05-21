@@ -1,0 +1,16 @@
+@model List<Sanctorum.Models.Oracao>
+
+@{
+    ViewData["Title"] = "Orações";
+}
+
+<h1>Orações</h1>
+<br>
+
+@foreach(var oracao in Model)
+{
+    <div>
+        <h2>@oracao.Titulo</h2>
+        <p>@oracao.Texto</p>
+    </div>
+}
